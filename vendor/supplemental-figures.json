@@ -1,0 +1,9 @@
+[
+  {
+    "name": "Dark Mega Ram Spyro",
+    "game": "Skylanders: Swap Force",
+    "type": "skylanders",
+    "isVariant": true,
+    "image": "https://github.com/MatteoBernard/SkylandersApi/raw/master/public/images/figures/DarkSpyro2.png"
+  }
+]

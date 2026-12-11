@@ -1,0 +1,106 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Skylanders Collection</title>
+  <link rel="stylesheet" href="/style.css">
+  <script src="/app.js" defer></script>
+</head>
+<body>
+  <header>
+    <div class="wrap hero">
+      <div>
+        <p class="eyebrow">YOUR PORTAL TO SKYLANDS</p>
+        <h1>Skylanders <span>Collection</span></h1>
+        <p>Keep track of your figures, discover characters, and bring your collection wherever you go.</p>
+      </div>
+      <div class="hero-icon" aria-hidden="true">✦</div>
+    </div>
+  </header>
+  <main class="wrap">
+    <div id="notice" role="status" aria-live="polite"></div>
+    <section class="panel identity">
+      <div>
+        <p class="eyebrow">YOUR COLLECTION</p>
+        <h2>Choose your Portal Master</h2>
+        <p>Enter a username (no Discord needed) or a Discord user ID to open that collection. All users of this computer can access it.</p>
+      </div>
+      <form id="user-form" class="inline">
+        <label for="user-id">Username or Discord ID</label>
+        <input id="user-id" pattern="([0-9]{5,22}|[A-Za-z0-9_\-]{3,32})" maxlength="32" required placeholder="e.g. nicki or 123456789012345678">
+        <button type="submit">Open collection</button>
+      </form>
+    </section>
+    <section id="workspace" hidden>
+      <div class="section-heading">
+        <div><p class="eyebrow">READY FOR ADVENTURE</p><h2>My collection</h2><p id="collection-summary"></p></div>
+        <div class="actions"><button id="export" class="secondary">Export JSON</button><button id="import-toggle" class="secondary">Import JSON</button></div>
+      </div>
+      <section id="import-panel" class="panel import-panel" hidden>
+        <h3>Import a collection</h3>
+        <p>Preview changes before importing. Merge adds quantities, including on repeated imports. Replace makes a backup first.</p>
+        <div class="inline">
+          <label for="import-file">Collection JSON</label><input id="import-file" type="file" accept=".json,application/json">
+          <label for="import-mode">Mode</label><select id="import-mode"><option value="merge">Merge</option><option value="replace">Replace</option></select>
+          <button id="preview-import" class="secondary">Preview</button>
+        </div>
+        <p id="import-summary"></p><button id="confirm-import" hidden>Confirm import</button>
+      </section>
+      <section class="panel portal-panel">
+        <h3>Scan a figure</h3>
+        <p>Connect a compatible portal and place one figure on it. Scanning is read-only and does not add it to your collection.</p>
+        <button id="scan-portal" type="button">Scan portal</button>
+        <div id="scan-result" hidden>
+          <p id="scan-details" aria-live="polite"></p>
+          <p id="scan-match"></p>
+          <div id="scan-suggestions"></div>
+          <div class="inline">
+            <label for="scan-search">Find a figure</label>
+            <input id="scan-search" type="search" placeholder="Filter by name or ID">
+            <label for="scan-figure">Exact figure and game</label>
+            <select id="scan-figure"></select>
+            <button id="save-mapping" type="button" class="secondary">Save match</button>
+            <button id="add-scan" type="button" hidden>Add one to collection</button>
+          </div>
+        </div>
+      </section>
+      <div id="collection-controls" class="inline collection-controls" hidden>
+        <label for="collection-sort">Sort collection</label>
+        <select id="collection-sort">
+          <option value="newest">Recently added</option>
+          <option value="oldest">Oldest added</option>
+          <option value="name-asc">Name A–Z</option>
+          <option value="name-desc">Name Z–A</option>
+        </select>
+      </div>
+      <div id="collection" class="grid"></div>
+      <div id="collection-empty" class="empty" hidden>Your collection is empty. Find a Skylander below to get started.</div>
+      <nav id="collection-pagination" class="pagination" aria-label="Collection pages" hidden>
+        <button id="collection-previous" class="secondary" type="button">Previous</button>
+        <span id="collection-page-label" aria-live="polite"></span>
+        <button id="collection-next" class="secondary" type="button">Next</button>
+      </nav>
+      <section class="discover">
+        <div class="section-heading">
+          <div><p class="eyebrow">MEET THE SKYLANDERS</p><h2>Explore the catalogue</h2><p>Find figures, variants, items, crystals, and vehicles.</p></div>
+          <button id="random" class="secondary">Surprise me ✦</button>
+        </div>
+        <label class="sr-only" for="search">Search catalogue</label>
+        <input id="search" class="search" type="search" placeholder="Search by name or ID..." maxlength="100">
+        <div class="catalog-controls">
+          <label for="game-filter">Game</label><select id="game-filter"><option value="">All games</option></select>
+          <label for="type-filter">Type</label><select id="type-filter"><option value="">All types</option><option value="skylanders">Skylanders</option><option value="items">Items</option><option value="crystals">Crystals / traps</option><option value="vehicles">Vehicles</option></select>
+          <label for="variant-filter">Variant</label><select id="variant-filter"><option value="">All figures</option><option value="true">Variants</option><option value="false">Non-variants</option></select>
+          <label for="status-filter">Collection</label><select id="status-filter"><option value="">All</option><option value="missing">Missing playable (no chase)</option><option value="notowned">Not owned (anything)</option><option value="owned">Owned</option></select>
+        </div>
+        <p id="catalog-summary" aria-live="polite"></p>
+        <div id="catalog" class="grid"></div>
+        <div id="catalog-empty" class="empty" hidden>No figures found.</div>
+        <div class="pagination"><button id="previous-page" class="secondary">Previous</button><span id="page-label"></span><button id="next-page" class="secondary">Next</button></div>
+      </section>
+    </section>
+  </main>
+  <footer class="wrap">Figure catalogue and images from <a href="https://github.com/MatteoBernard/SkylandersApi" target="_blank" rel="noopener noreferrer">SkylandersApi</a>; older saved entries use skylander.js and may link to <a href="https://skylanderscharacterlist.com/" target="_blank" rel="noopener noreferrer">Skylanders Character List</a>. Images depend on their hosts.</footer>
+</body>
+</html>
